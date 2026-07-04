@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SVL Lernen">
+<meta name="theme-color" content="#0f172a">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360a5fa'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='118' font-family='Arial,sans-serif' font-size='62' font-weight='bold' fill='white' text-anchor='middle'%3ESVL%3C/text%3E%3C/svg%3E">
+<title>SVL Lernprogramm von Michail Seryschew</title>
+<style>
+  :root{
+    --bg:#0f172a;
+    --bg2:#1e293b;
+    --card:#ffffff;
+    --ink:#0f172a;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --primary-soft:#eff6ff;
+    --green:#16a34a;
+    --green-soft:#dcfce7;
+    --red:#dc2626;
+    --red-soft:#fee2e2;
+    --amber:#f59e0b;
+    --amber-soft:#fef3c7;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(2,6,23,.12);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(160deg,#1e3a8a 0%,#0f172a 55%,#020617 100%);
+    color:var(--ink);
+    min-height:100vh;
+    min-height:-webkit-fill-available;
+    display:flex;
+    justify-content:center;
+    padding:calc(18px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+  }
+  .app{width:100%;max-width:640px}
+  .screen{display:none;animation:fade .25s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* Brand header */
+  .brand{
+    text-align:center;color:#fff;margin:6px 0 22px;
+  }
+  .brand .logo{
+    width:64px;height:64px;border-radius:18px;margin:0 auto 12px;
+    background:linear-gradient(135deg,#60a5fa,#2563eb);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:24px;letter-spacing:.5px;
+    box-shadow:0 8px 24px rgba(37,99,235,.5);
+  }
+  .brand h1{font-size:21px;margin:0;font-weight:800;letter-spacing:.2px}
+  .brand p{margin:6px 0 0;font-size:13px;color:#cbd5e1}
+
+  .card{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:22px;margin-bottom:16px;
+  }
+  h2{font-size:19px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.5}
+
+  input[type=text]{
+    width:100%;padding:15px 16px;font-size:16px;border:2px solid var(--line);
+    border-radius:14px;outline:none;transition:.15s;
+  }
+  input[type=text]:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;padding:15px 18px;font-size:16px;font-weight:700;
+    border:none;border-radius:14px;cursor:pointer;transition:.15s;
+    background:var(--primary);color:#fff;
+  }
+  .btn:hover{background:var(--primary-dark)}
+  .btn:active{transform:scale(.985)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--primary);border:2px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--primary);background:var(--primary-soft)}
+  .btn.green{background:var(--green)}
+  .btn.green:hover{filter:brightness(.95)}
+  .btn.small{padding:11px 14px;font-size:14px;width:auto}
+
+  /* menu tiles */
+  .menu{display:grid;gap:12px}
+  .tile{
+    display:flex;align-items:center;gap:14px;text-align:left;
+    background:#fff;border:2px solid var(--line);border-radius:16px;
+    padding:16px;cursor:pointer;transition:.15s;width:100%;
+  }
+  .tile:hover{border-color:var(--primary);background:var(--primary-soft);transform:translateY(-1px)}
+  .tile .ic{
+    width:46px;height:46px;flex:0 0 46px;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;font-size:23px;
+    background:var(--primary-soft);
+  }
+  .tile .tx{flex:1}
+  .tile .tt{display:block;font-weight:700;font-size:16px}
+  .tile .ds{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .tile .badge{
+    background:var(--bg2);color:#fff;border-radius:999px;font-size:12px;
+    font-weight:700;padding:4px 10px;min-width:26px;text-align:center;
+  }
+  .tile.exam{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);border-color:transparent;color:#fff}
+  .tile.exam .ic{background:rgba(255,255,255,.2)}
+  .tile.exam .ds{color:#dbeafe}
+
+  .topbar{
+    display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#fff;
+  }
+  .iconbtn{
+    width:42px;height:42px;border-radius:12px;border:none;cursor:pointer;
+    background:rgba(255,255,255,.12);color:#fff;font-size:20px;
+    display:flex;align-items:center;justify-content:center;transition:.15s;flex:0 0 auto;
+  }
+  .iconbtn:hover{background:rgba(255,255,255,.22)}
+  .topbar .grow{flex:1;min-width:0}
+  .topbar .t1{font-size:13px;color:#cbd5e1}
+  .topbar .t2{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .star{font-size:22px}
+  .star.on{color:#fbbf24}
+
+  .progress{height:8px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin-bottom:16px}
+  .progress > i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#60a5fa);width:0;transition:width .3s}
+
+  .qtopic{display:inline-block;font-size:12px;font-weight:700;color:var(--primary);
+    background:var(--primary-soft);padding:5px 11px;border-radius:999px;margin-bottom:12px}
+  .qtext{font-size:18px;font-weight:700;line-height:1.45;margin:0 0 6px}
+  .qhint{font-size:13px;color:var(--muted);margin:0 0 16px}
+
+  .opts{display:grid;gap:10px}
+  .opt{
+    display:flex;align-items:flex-start;gap:12px;text-align:left;
+    border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.12s;
+    background:#fff;font-family:inherit;
+  }
+  .opt:hover{border-color:#cbd5e1}
+  .opt .box{
+    width:24px;height:24px;flex:0 0 24px;border-radius:7px;border:2px solid #cbd5e1;
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;transition:.12s;margin-top:1px;
+  }
+  .opt .lbl{flex:1;font-size:15px;line-height:1.4}
+  .opt.sel{border-color:var(--primary);background:var(--primary-soft)}
+  .opt.sel .box{background:var(--primary);border-color:var(--primary)}
+  /* result states (locked) */
+  .opt.locked{cursor:default}
+  .opt.correct{border-color:var(--green);background:var(--green-soft)}
+  .opt.correct .box{background:var(--green);border-color:var(--green)}
+  .opt.missed{border-color:var(--green);background:#fff;border-style:dashed}
+  .opt.missed .box{border-color:var(--green);color:var(--green);background:#fff}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+  .opt.wrong .box{background:var(--red);border-color:var(--red)}
+  .opt .tag{font-size:11px;font-weight:800;margin-left:8px;padding:2px 7px;border-radius:6px;white-space:nowrap}
+  .opt.correct .tag{background:var(--green);color:#fff}
+  .opt.missed .tag{background:var(--green-soft);color:var(--green)}
+  .opt.wrong .tag{background:var(--red);color:#fff}
+
+  .explain{
+    margin-top:16px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.5;
+    border-left:4px solid var(--primary);background:var(--primary-soft);color:#1e3a8a;
+  }
+  .explain.ok{border-color:var(--green);background:var(--green-soft);color:#14532d}
+  .explain.no{border-color:var(--red);background:var(--red-soft);color:#7f1d1d}
+  .explain b{display:block;margin-bottom:3px}
+
+  .actions{margin-top:18px;display:grid;gap:10px}
+
+  /* result */
+  .result-ring{
+    width:150px;height:150px;border-radius:50%;margin:6px auto 18px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#fff;font-weight:800;
+  }
+  .result-ring .pct{font-size:38px;line-height:1}
+  .result-ring .small{font-size:13px;font-weight:600;opacity:.9;margin-top:4px}
+  .verdict{text-align:center;font-size:22px;font-weight:800;margin:0 0 6px}
+  .verdict.pass{color:var(--green)}
+  .verdict.fail{color:var(--red)}
+  .rsummary{text-align:center;color:var(--muted);font-size:15px;margin:0 0 20px;line-height:1.5}
+
+  .stats-row{display:flex;gap:10px;margin-bottom:18px}
+  .stat{flex:1;background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+  .stat .n{font-size:24px;font-weight:800}
+  .stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+  .stat.g .n{color:var(--green)}
+  .stat.r .n{color:var(--red)}
+
+  .footlinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+  .footlinks button{
+    background:none;border:none;color:#cbd5e1;font-size:13px;cursor:pointer;
+    padding:6px 10px;border-radius:8px;transition:.15s;
+  }
+  .footlinks button:hover{background:rgba(255,255,255,.1);color:#fff}
+
+  .empty{text-align:center;color:var(--muted);padding:24px 6px;font-size:15px;line-height:1.6}
+  .empty .big{font-size:40px;margin-bottom:8px}
+
+  .topiclist{display:grid;gap:10px}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;
+    box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:50;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .review-q{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+  .review-q:first-child{border-top:none;padding-top:0;margin-top:0}
+  .review-q .rq{font-weight:700;font-size:15px;margin-bottom:8px}
+  .review-q .ri{font-size:13px;padding:7px 10px;border-radius:9px;margin-bottom:5px;line-height:1.4}
+  .ri.c{background:var(--green-soft);color:#14532d}
+  .ri.w{background:var(--red-soft);color:#7f1d1d}
+  .ri.n{background:#f1f5f9;color:#475569}
+  .rmark{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== NAME SCREEN ===== -->
+  <section id="screen-name" class="screen active">
+    <div class="brand">
+      <div class="logo">SVL</div>
+      <h1>SVL Lernprogramm</h1>
+      <p>von Michail Seryschew</p>
+    </div>
+    <div class="card">
+      <h2>Willkommen! 👋</h2>
+      <p class="sub">Wie heißt du? Damit ich dich beim Lernen mit deinem Namen ansprechen kann.</p>
+      <input type="text" id="nameInput" placeholder="Dein Name" autocomplete="off" maxlength="24">
+      <div style="height:14px"></div>
+      <button class="btn" id="nameBtn">Los geht's →</button>
+    </div>
+  </section>
+
+  <!-- ===== HOME / MENU ===== -->
+  <section id="screen-home" class="screen">
+    <div class="brand">
+      <div class="logo">SVL</div>
+      <h1>SVL Lernprogramm</h1>
+      <p>von Michail Seryschew</p>
+    </div>
+    <div class="card">
+      <h2 id="greet">Hallo!</h2>
+      <p class="sub">Wähle, wie du heute lernen möchtest. 1. Lehrjahr Sozialversicherungsfachangestellte/r.</p>
+      <div class="menu">
+        <button class="tile" data-mode="all">
+          <span class="ic">📚</span>
+          <span class="tx"><span class="tt">Alle Fragen</span><span class="ds">Den kompletten Fragenkatalog durchgehen</span></span>
+          <span class="badge" id="cntAll">0</span>
+        </button>
+        <button class="tile" data-mode="topic">
+          <span class="ic">🗂️</span>
+          <span class="tx"><span class="tt">Thema wählen</span><span class="ds">Gezielt ein einzelnes Thema üben</span></span>
+          <span class="badge">8</span>
+        </button>
+        <button class="tile" data-mode="marked">
+          <span class="ic">⭐</span>
+          <span class="tx"><span class="tt">Markierte Fragen</span><span class="ds">Deine gespeicherten Fragen wiederholen</span></span>
+          <span class="badge" id="cntMarked">0</span>
+        </button>
+        <button class="tile" data-mode="wrong">
+          <span class="ic">❌</span>
+          <span class="tx"><span class="tt">Falsche Fragen</span><span class="ds">Nur die zuletzt falsch beantworteten</span></span>
+          <span class="badge" id="cntWrong">0</span>
+        </button>
+        <button class="tile exam" data-mode="exam">
+          <span class="ic">📝</span>
+          <span class="tx"><span class="tt">Prüfungsmodus</span><span class="ds">15 Fragen · ab 13 richtig bestanden</span></span>
+          <span class="badge">15</span>
+        </button>
+      </div>
+    </div>
+    <div class="footlinks">
+      <button id="lnkName">✏️ Name ändern</button>
+      <button id="lnkReset">🗑️ Fortschritt zurücksetzen</button>
+    </div>
+  </section>
+
+  <!-- ===== TOPIC SELECT ===== -->
+  <section id="screen-topics" class="screen">
+    <div class="topbar">
+      <button class="iconbtn" data-home>←</button>
+      <div class="grow"><div class="t1">Thema wählen</div><div class="t2">Welches Thema möchtest du üben?</div></div>
+    </div>
+    <div class="card">
+      <div class="topiclist" id="topicList"></div>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="screen-quiz" class="screen">
+    <div class="topbar">
+      <button class="iconbtn" id="quizBack">←</button>
+      <div class="grow"><div class="t1" id="quizMode">Lernen</div><div class="t2" id="quizCount">Frage 1 / 1</div></div>
+      <button class="iconbtn" id="starBtn" title="Frage markieren"><span class="star" id="starIcon">☆</span></button>
+    </div>
+    <div class="progress"><i id="quizBar"></i></div>
+    <div class="card">
+      <span class="qtopic" id="qTopic">Thema</span>
+      <p class="qtext" id="qText">Frage</p>
+      <p class="qhint">Mehrere Antworten können richtig sein – kreuze alle Zutreffenden an.</p>
+      <div class="opts" id="qOpts"></div>
+      <div id="qExplain"></div>
+      <div class="actions" id="qActions"></div>
+    </div>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section id="screen-result" class="screen">
+    <div class="topbar">
+      <button class="iconbtn" data-home>←</button>
+      <div class="grow"><div class="t1">Ergebnis</div><div class="t2" id="resTitle">Auswertung</div></div>
+    </div>
+    <div class="card">
+      <div id="resVerdict"></div>
+      <div class="result-ring" id="resRing"><div class="pct" id="resPct">0%</div><div class="small">richtig</div></div>
+      <p class="verdict" id="resHead"></p>
+      <p class="rsummary" id="resSummary"></p>
+      <div class="stats-row">
+        <div class="stat g"><div class="n" id="resRight">0</div><div class="l">Richtig</div></div>
+        <div class="stat r"><div class="n" id="resWrong">0</div><div class="l">Falsch</div></div>
+        <div class="stat"><div class="n" id="resTotal">0</div><div class="l">Gesamt</div></div>
+      </div>
+      <div class="actions" id="resActions"></div>
+    </div>
+    <div class="card" id="reviewCard" style="display:none">
+      <h2 style="font-size:17px;margin-bottom:4px">Auflösung</h2>
+      <p class="sub" style="margin-bottom:16px">So waren die richtigen Antworten:</p>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   SVL Lernprogramm von Michail Seryschew
+   Fragenkatalog – erstellt aus dem SVL Klausur-Lernblatt
+   (1. Lehrjahr Sozialversicherungsfachangestellte/r)
+   ========================================================= */
+
+const TOPICS = [
+  {key:"elternzeit", name:"Elternzeit", icon:"👶"},
+  {key:"sgb",        name:"SGB II vs. SGB XII", icon:"⚖️"},
+  {key:"elterngeld", name:"Elterngeld", icon:"💶"},
+  {key:"mutterschutz",name:"Mutterschutz & Mutterschaftsgeld", icon:"🤰"},
+  {key:"ausgleich",  name:"Ausgleichsversorgung", icon:"🏛️"},
+  {key:"grundsicherung",name:"Grundsicherung bei Erwerbsminderung", icon:"🧾"},
+  {key:"hlu",        name:"Hilfe zum Lebensunterhalt", icon:"🍞"},
+  {key:"paragraphen",name:"Paragraphen & Übersicht", icon:"📖"},
+];
+
+// c:true = richtige Antwort
+const QUESTIONS = [
+  /* ---------- ELTERNZEIT ---------- */
+  {id:"ez1", t:"elternzeit", q:"Was ist die Elternzeit?", o:[
+    {t:"Eine unbezahlte Freistellung von der Arbeit, damit Eltern ihr Kind selbst betreuen können.", c:true},
+    {t:"Eine Geldleistung vom Staat.", c:false},
+    {t:"Während der Elternzeit ruht das Arbeitsverhältnis, es endet nicht.", c:true},
+    {t:"Das Arbeitsverhältnis endet automatisch mit Beginn der Elternzeit.", c:false},
+  ], e:"Elternzeit = arbeitsrechtliche Freistellung. Das Arbeitsverhältnis ruht nur. Die Geldleistung ist das Elterngeld."},
+  {id:"ez2", t:"elternzeit", q:"Wer hat Anspruch auf Elternzeit?", o:[
+    {t:"Jeder Elternteil einzeln – Mutter und Vater jeweils.", c:true},
+    {t:"Auch Auszubildende.", c:true},
+    {t:"Nur ein Elternteil pro Kind.", c:false},
+    {t:"Nur Mütter.", c:false},
+  ], e:"Anspruch hat jeder Elternteil selbst. Auch Auszubildende fallen unter die Regelungen."},
+  {id:"ez3", t:"elternzeit", q:"Welche Voraussetzungen gelten für die Elternzeit?", o:[
+    {t:"Arbeitnehmer/in sein.", c:true},
+    {t:"Gemeinsamer Haushalt mit dem Kind.", c:true},
+    {t:"Eigene Betreuung und Erziehung des Kindes.", c:true},
+    {t:"Während der Elternzeit mindestens 35 Stunden pro Woche arbeiten.", c:false},
+  ], e:"Während der Elternzeit darf höchstens 30 Stunden pro Woche gearbeitet werden – nicht mehr."},
+  {id:"ez4", t:"elternzeit", q:"Wie lange kann Elternzeit dauern?", o:[
+    {t:"Bis zu 3 Jahre pro Kind.", c:true},
+    {t:"Bis zu 24 Monate können zwischen dem 3. und dem Tag vor dem 8. Geburtstag genommen werden.", c:true},
+    {t:"Bis zu 1 Jahr pro Kind.", c:false},
+    {t:"Bis zu 5 Jahre pro Kind.", c:false},
+  ], e:"Höchstdauer: 3 Jahre pro Kind. Bis zu 24 Monate sind übertragbar (3. bis vor 8. Geburtstag)."},
+  {id:"ez5", t:"elternzeit", q:"Wann beginnt die Elternzeit frühestens?", o:[
+    {t:"Vater: frühestens ab der Geburt.", c:true},
+    {t:"Mutter: frühestens nach dem Mutterschutz nach der Geburt.", c:true},
+    {t:"Mutter: schon 6 Wochen vor der Geburt.", c:false},
+    {t:"Erst ab dem 1. Geburtstag des Kindes.", c:false},
+  ], e:"Bei der Mutter schließt die Elternzeit an die Mutterschutzfrist nach der Geburt an."},
+  {id:"ez6", t:"elternzeit", q:"Anmeldung der Elternzeit VOR dem 3. Geburtstag:", o:[
+    {t:"Spätestens 7 Wochen vorher.", c:true},
+    {t:"Schriftlich mit Unterschrift.", c:true},
+    {t:"Spätestens 13 Wochen vorher.", c:false},
+    {t:"Eine mündliche Anmeldung genügt.", c:false},
+  ], e:"Vor dem 3. Geburtstag: 7 Wochen Frist, schriftlich. 13 Wochen gelten erst ab dem 3. Geburtstag."},
+  {id:"ez7", t:"elternzeit", q:"Anmeldefrist für Elternzeit zwischen dem 3. und 8. Geburtstag:", o:[
+    {t:"Spätestens 13 Wochen vorher.", c:true},
+    {t:"Spätestens 7 Wochen vorher.", c:false},
+    {t:"Spätestens 4 Wochen vorher.", c:false},
+  ], e:"Ab dem 3. Geburtstag gilt die längere Frist von 13 Wochen."},
+  {id:"ez8", t:"elternzeit", q:"Teilzeitanspruch beim Arbeitgeber während der Elternzeit – welche Voraussetzungen?", o:[
+    {t:"Länger als 6 Monate beschäftigt.", c:true},
+    {t:"Betrieb hat regelmäßig mehr als 15 Arbeitnehmer.", c:true},
+    {t:"15 bis 30 Wochenstunden.", c:true},
+    {t:"Mindestens 6 Monate Teilzeit am Stück.", c:false},
+  ], e:"Voraussetzungen u. a.: >6 Monate beschäftigt, >15 Arbeitnehmer, mind. 2 Monate, 15–30 Std., keine dringenden betrieblichen Gründe dagegen."},
+  {id:"ez9", t:"elternzeit", q:"Was gilt für den Kündigungsschutz bei der Elternzeit?", o:[
+    {t:"Er beginnt ab der Anmeldung.", c:true},
+    {t:"Frühestens 8 Wochen vor Elternzeit vor dem 3. Geburtstag.", c:true},
+    {t:"Frühestens 14 Wochen vorher bei Elternzeit ab dem 3. Geburtstag.", c:true},
+    {t:"Er gilt erst ab dem ersten Tag der Elternzeit.", c:false},
+  ], e:"Der Kündigungsschutz beginnt mit der Anmeldung, frühestens 8 bzw. 14 Wochen vor Beginn."},
+  {id:"ez10", t:"elternzeit", q:"Was ist der Unterschied zwischen Elternzeit und Elterngeld?", o:[
+    {t:"Elternzeit = arbeitsrechtliche Freistellung beim Arbeitgeber.", c:true},
+    {t:"Elterngeld = Geldleistung vom Staat.", c:true},
+    {t:"Beides sind Geldleistungen des Staates.", c:false},
+    {t:"Elternzeit wird vom Arbeitgeber bezahlt.", c:false},
+  ], e:"Klausur-Falle: Elternzeit ist Freistellung ohne Lohn, Elterngeld ist die staatliche Geldleistung."},
+  {id:"ez11", t:"elternzeit", q:"Zeitabschnitte der Elternzeit (Geburten ab 01.07.2015):", o:[
+    {t:"Maximal 3 Abschnitte ohne Zustimmung des Arbeitgebers.", c:true},
+    {t:"Mit Zustimmung des Arbeitgebers auch mehr.", c:true},
+    {t:"Unbegrenzt viele Abschnitte ohne Zustimmung.", c:false},
+  ], e:"Ohne Zustimmung max. 3 Abschnitte; mit Zustimmung des Arbeitgebers mehr möglich."},
+
+  /* ---------- SGB II vs. SGB XII ---------- */
+  {id:"sg1", t:"sgb", q:"Welche Frage ist für die Abgrenzung SGB II / SGB XII entscheidend?", o:[
+    {t:"Ist die Person erwerbsfähig?", c:true},
+    {t:"Ist die Person verheiratet?", c:false},
+    {t:"Hat die Person Kinder?", c:false},
+    {t:"Wo wohnt die Person genau?", c:false},
+  ], e:"Erwerbsfähig ⇒ meistens SGB II. Nicht erwerbsfähig / Alter / dauerhaft voll erwerbsgemindert ⇒ SGB XII."},
+  {id:"sg2", t:"sgb", q:"Eine Person ist erwerbsfähig und hilfebedürftig. Welche Einordnung ist richtig?", o:[
+    {t:"SGB II / Bürgergeld.", c:true},
+    {t:"SGB XII / Sozialhilfe.", c:false},
+  ], e:"Erwerbsfähige Hilfebedürftige gehen grundsätzlich ins SGB II."},
+  {id:"sg3", t:"sgb", q:"Eine Person ist unter der Regelaltersgrenze, aber dauerhaft voll erwerbsgemindert. Welche Leistung?", o:[
+    {t:"SGB XII – Grundsicherung bei Erwerbsminderung.", c:true},
+    {t:"SGB II – Bürgergeld.", c:false},
+  ], e:"Dauerhaft voll erwerbsgemindert ⇒ Grundsicherung nach SGB XII (4. Kapitel)."},
+  {id:"sg4", t:"sgb", q:"Ein/e Rentner/in hat eine zu geringe Rente. Welche Leistung?", o:[
+    {t:"SGB XII – Grundsicherung im Alter.", c:true},
+    {t:"SGB II – Bürgergeld.", c:false},
+  ], e:"Personen über der Regelaltersgrenze erhalten bei Bedürftigkeit Grundsicherung im Alter (SGB XII)."},
+  {id:"sg5", t:"sgb", q:"Was bedeutet „erwerbsfähig“ im Sinne des SGB II?", o:[
+    {t:"Mindestens 3 Stunden täglich unter üblichen Bedingungen arbeiten können.", c:true},
+    {t:"Mindestens 6 Stunden täglich arbeiten können.", c:false},
+    {t:"Mindestens 8 Stunden täglich arbeiten können.", c:false},
+  ], e:"§ 8 SGB II: erwerbsfähig = mindestens 3 Stunden täglich arbeiten können."},
+  {id:"sg6", t:"sgb", q:"Wer ist Träger der Leistungen?", o:[
+    {t:"SGB II: Jobcenter.", c:true},
+    {t:"SGB XII: Sozialamt / Sozialhilfeträger.", c:true},
+    {t:"SGB II: Sozialamt.", c:false},
+    {t:"SGB XII: Jobcenter.", c:false},
+  ], e:"SGB II ⇒ Jobcenter. SGB XII ⇒ Sozialamt/Sozialhilfeträger."},
+  {id:"sg7", t:"sgb", q:"Welche Aussagen sind richtig?", o:[
+    {t:"Nicht jeder Arme ist automatisch SGB XII.", c:true},
+    {t:"Erwerbsfähige Hilfebedürftige gehen grundsätzlich ins SGB II.", c:true},
+    {t:"Jeder Hilfebedürftige fällt unter SGB XII.", c:false},
+  ], e:"Klausur-Falle: Erwerbsfähigkeit entscheidet – nicht die Bedürftigkeit allein."},
+  {id:"sg8", t:"sgb", q:"Welche Leistungen umfasst das SGB II?", o:[
+    {t:"Regelbedarf.", c:true},
+    {t:"Unterkunft und Heizung.", c:true},
+    {t:"Eingliederung in Arbeit.", c:true},
+    {t:"Grundsicherung im Alter.", c:false},
+  ], e:"Grundsicherung im Alter gehört zum SGB XII, nicht zum SGB II."},
+
+  /* ---------- ELTERNGELD ---------- */
+  {id:"eg1", t:"elterngeld", q:"Welche Arten von Elterngeld gibt es?", o:[
+    {t:"Basiselterngeld.", c:true},
+    {t:"ElterngeldPlus.", c:true},
+    {t:"Partnerschaftsbonus.", c:true},
+    {t:"Elterngeld-Maximal.", c:false},
+  ], e:"Es gibt Basiselterngeld, ElterngeldPlus und den Partnerschaftsbonus."},
+  {id:"eg2", t:"elterngeld", q:"Welche Anspruchsvoraussetzungen gelten für das Elterngeld?", o:[
+    {t:"Wohnsitz oder gewöhnlicher Aufenthalt in Deutschland.", c:true},
+    {t:"Elternteil lebt mit dem Kind in einem Haushalt.", c:true},
+    {t:"Elternteil betreut und erzieht das Kind selbst.", c:true},
+    {t:"Elternteil arbeitet voll, mehr als 30 Wochenstunden.", c:false},
+  ], e:"Es darf höchstens 30 Wochenstunden gearbeitet werden."},
+  {id:"eg3", t:"elterngeld", q:"Gilt der Anspruch auch ohne Einkommen vor der Geburt?", o:[
+    {t:"Ja, Anspruch besteht auch ohne vorheriges Einkommen.", c:true},
+    {t:"Dann mindestens 300 Euro Basiselterngeld.", c:true},
+    {t:"Nein, ohne vorheriges Einkommen kein Anspruch.", c:false},
+  ], e:"Auch ohne Einkommen besteht Anspruch – Mindestbetrag 300 € Basiselterngeld."},
+  {id:"eg4", t:"elterngeld", q:"Bezugsdauer des Basiselterngeldes:", o:[
+    {t:"Eltern zusammen grundsätzlich 12 Monate.", c:true},
+    {t:"+2 Partnermonate, wenn auch beim anderen Elternteil Einkommen wegfällt ⇒ bis zu 14 Monate.", c:true},
+    {t:"Zusammen grundsätzlich 18 Monate.", c:false},
+  ], e:"12 Monate + 2 Partnermonate = bis zu 14 Monate."},
+  {id:"eg5", t:"elterngeld", q:"Was gilt, wenn ein Elternteil allein Elterngeld bezieht?", o:[
+    {t:"Mindestens 2 und höchstens 12 Monate.", c:true},
+    {t:"Alleinerziehende können unter Voraussetzungen die vollen 14 Monate nutzen.", c:true},
+    {t:"Ein Elternteil allein bekommt grundsätzlich 14 Monate.", c:false},
+  ], e:"Allein grundsätzlich max. 12 Monate; 14 nur in besonderen Fällen (z. B. alleinerziehend)."},
+  {id:"eg6", t:"elterngeld", q:"Was gilt beim ElterngeldPlus?", o:[
+    {t:"1 Basiselterngeld-Monat wird zu 2 ElterngeldPlus-Monaten.", c:true},
+    {t:"Monatlich höchstens die Hälfte des Basiselterngeldes.", c:true},
+    {t:"ElterngeldPlus zahlt monatlich den doppelten Betrag.", c:false},
+  ], e:"Aus 1 Basismonat werden 2 Plus-Monate, je max. die Hälfte des Basisbetrags."},
+  {id:"eg7", t:"elterngeld", q:"Voraussetzungen für den Partnerschaftsbonus:", o:[
+    {t:"4 zusätzliche ElterngeldPlus-Monate je Elternteil.", c:true},
+    {t:"Beide arbeiten 4 Monate gleichzeitig 25 bis 30 Stunden pro Woche.", c:true},
+    {t:"Nur ein Elternteil muss arbeiten.", c:false},
+  ], e:"Beide Elternteile müssen 4 Monate gleichzeitig 25–30 Wochenstunden arbeiten."},
+  {id:"eg8", t:"elterngeld", q:"Mindest- und Höchstbeträge beim Elterngeld:", o:[
+    {t:"Mindestbetrag Basis: 300 €.", c:true},
+    {t:"Höchstbetrag Basis: 1.800 €.", c:true},
+    {t:"Mindestbetrag ElterngeldPlus: 150 €.", c:true},
+    {t:"Höchstbetrag Basis: 2.770 €.", c:false},
+  ], e:"Basis: 300–1.800 €, Plus: 150–900 €. 2.770 € ist die Obergrenze des angesetzten Einkommens, kein Höchstbetrag."},
+  {id:"eg9", t:"elterngeld", q:"Welcher Prozentsatz gilt je nach Einkommen vor der Geburt?", o:[
+    {t:"1.000 bis 1.200 €: 67 %.", c:true},
+    {t:"Über 1.200 €: Absenkung bis auf 65 %.", c:true},
+    {t:"Unter 1.000 €: mehr als 67 %, maximal 100 %.", c:true},
+    {t:"Immer genau 65 %.", c:false},
+  ], e:"Bei geringem Einkommen steigt der Satz (bis 100 %), bei höherem sinkt er auf 65 %."},
+  {id:"eg10", t:"elterngeld", q:"Helena verdiente vorher 2.200 €, nach der Geburt 0 €. Wie hoch ist das Basiselterngeld?", o:[
+    {t:"1.430 € (2.200 × 65 %).", c:true},
+    {t:"1.474 €.", c:false},
+    {t:"2.200 €.", c:false},
+    {t:"1.100 €.", c:false},
+  ], e:"2.200 € × 65 % = 1.430 €."},
+  {id:"eg11", t:"elterngeld", q:"Helena verdient nach der Geburt in Teilzeit 1.650 € (vorher 2.200 €). Wie hoch ist das Basiselterngeld?", o:[
+    {t:"357,50 € (Differenz 550 € × 65 %).", c:true},
+    {t:"1.430 €.", c:false},
+    {t:"1.072,50 €.", c:false},
+    {t:"550 €.", c:false},
+  ], e:"Nur der Einkommensverlust zählt: (2.200 − 1.650) × 65 % = 357,50 €."},
+  {id:"eg12", t:"elterngeld", q:"Ein Geringverdiener verdiente vorher 800 €, nach der Geburt 0 €. Wie hoch ist das Elterngeld?", o:[
+    {t:"616 € (Satz 77 % × 800 €).", c:true},
+    {t:"536 €.", c:false},
+    {t:"800 €.", c:false},
+    {t:"520 €.", c:false},
+  ], e:"Unter 1.000 €: 67 % + Erhöhung. Hier 77 % × 800 € = 616 €."},
+  {id:"eg13", t:"elterngeld", q:"Welche Bonusregeln gelten beim Elterngeld?", o:[
+    {t:"Geschwisterbonus: 10 % zusätzlich, mindestens 75 €.", c:true},
+    {t:"Mehrlingszuschlag: 300 € für jedes weitere neugeborene Kind.", c:true},
+    {t:"Mutterschaftsleistungen werden auf das Elterngeld angerechnet.", c:true},
+    {t:"Der Geschwisterbonus beträgt 50 %.", c:false},
+  ], e:"Geschwisterbonus 10 % (mind. 75 €), Mehrlingszuschlag 300 € je weiteres Kind, Mutterschaftsleistungen werden angerechnet."},
+  {id:"eg14", t:"elterngeld", q:"Wonach wird das Elterngeld gezahlt? (Klausur-Falle)", o:[
+    {t:"Nach Lebensmonaten des Kindes.", c:true},
+    {t:"Nach Kalendermonaten.", c:false},
+  ], e:"Elterngeld richtet sich nach den Lebensmonaten des Kindes, nicht nach Kalendermonaten."},
+
+  /* ---------- MUTTERSCHUTZ ---------- */
+  {id:"ms1", t:"mutterschutz", q:"Für wen gilt das Mutterschutzgesetz (MuSchG)?", o:[
+    {t:"Schwangere und stillende Frauen in einem Arbeitsverhältnis.", c:true},
+    {t:"Auszubildende.", c:true},
+    {t:"Geringfügig Beschäftigte.", c:true},
+    {t:"Nur Frauen in Vollzeit.", c:false},
+  ], e:"Das MuSchG gilt weit – auch für Azubis, geringfügig Beschäftigte, Heimarbeiterinnen und Hausangestellte."},
+  {id:"ms2", t:"mutterschutz", q:"Mitteilung der Schwangerschaft (§ 15 MuSchG):", o:[
+    {t:"Die Frau soll den Arbeitgeber informieren, sobald sie davon weiß.", c:true},
+    {t:"„Soll“ bedeutet keine harte Muss-Pflicht.", c:true},
+    {t:"Sie muss zwingend sofort informieren, sonst verliert sie den Schutz.", c:false},
+  ], e:"Klausur-Falle: Sie SOLL informieren – erst dadurch kann der Arbeitgeber die Schutzpflichten umsetzen."},
+  {id:"ms3", t:"mutterschutz", q:"Schutzfrist VOR der Geburt:", o:[
+    {t:"6 Wochen vor der Geburt (§ 3 Abs. 1 MuSchG).", c:true},
+    {t:"Die Frau darf arbeiten, wenn sie sich ausdrücklich bereit erklärt.", c:true},
+    {t:"Der Widerruf der Bereitschaft ist jederzeit möglich.", c:true},
+    {t:"8 Wochen vor der Geburt.", c:false},
+  ], e:"Vor der Geburt: 6 Wochen. Die Frau darf freiwillig weiterarbeiten und jederzeit widerrufen."},
+  {id:"ms4", t:"mutterschutz", q:"Schutzfrist NACH der Geburt:", o:[
+    {t:"8 Wochen nach der Geburt (§ 3 Abs. 2 MuSchG).", c:true},
+    {t:"Grundsätzlich absolut – der Arbeitgeber darf nicht beschäftigen.", c:true},
+    {t:"12 Wochen bei Früh-/Mehrlingsgeburt oder Behinderung.", c:true},
+    {t:"6 Wochen nach der Geburt.", c:false},
+  ], e:"Nach der Geburt: 8 Wochen (absolut), 12 Wochen bei Früh-/Mehrlingsgeburt oder festgestellter Behinderung."},
+  {id:"ms5", t:"mutterschutz", q:"Wann verlängert sich die Schutzfrist nach der Geburt auf 12 Wochen?", o:[
+    {t:"Bei einer Frühgeburt.", c:true},
+    {t:"Bei einer Mehrlingsgeburt.", c:true},
+    {t:"Bei festgestellter Behinderung des Kindes (auf Antrag).", c:true},
+    {t:"Immer, bei jeder Geburt.", c:false},
+  ], e:"12 Wochen nur bei Früh-/Mehrlingsgeburt oder Behinderung (bei Behinderung nur auf Antrag)."},
+  {id:"ms6", t:"mutterschutz", q:"Was gilt für die Nachtarbeit im Mutterschutz?", o:[
+    {t:"Grundsätzlich keine Beschäftigung zwischen 20 und 6 Uhr.", c:true},
+    {t:"Bis 22 Uhr nur unter besonderen Voraussetzungen / mit Genehmigung.", c:true},
+    {t:"Nachtarbeit ist uneingeschränkt erlaubt.", c:false},
+  ], e:"§ 5 MuSchG: grundsätzlich Verbot 20–6 Uhr; bis 22 Uhr nur ausnahmsweise."},
+  {id:"ms7", t:"mutterschutz", q:"Welche weiteren Beschäftigungsverbote gelten?", o:[
+    {t:"Mindestens 11 Stunden ununterbrochene Ruhezeit nach der täglichen Arbeitszeit.", c:true},
+    {t:"Ab 18 Jahren nicht über 8,5 Stunden täglich.", c:true},
+    {t:"Sonn- und Feiertagsarbeit ist grundsätzlich verboten.", c:true},
+    {t:"Mindestens 8 Stunden Ruhezeit genügen.", c:false},
+  ], e:"Ruhezeit mind. 11 Std.; Mehrarbeitsgrenze 8,5 Std./Tag (ab 18); Sonn-/Feiertage grundsätzlich verboten."},
+  {id:"ms8", t:"mutterschutz", q:"Was gilt für das Mutterschaftsgeld?", o:[
+    {t:"GKV-versicherte Arbeitnehmerin: bis zu 13 € pro Kalendertag von der Krankenkasse.", c:true},
+    {t:"Es wird auch für den Entbindungstag gezahlt.", c:true},
+    {t:"Bis zu 30 € pro Kalendertag.", c:false},
+  ], e:"Mutterschaftsgeld der GKV: bis zu 13 €/Kalendertag, auch für den Entbindungstag."},
+  {id:"ms9", t:"mutterschutz", q:"Was gilt für den Arbeitgeberzuschuss zum Mutterschaftsgeld?", o:[
+    {t:"Der Arbeitgeber zahlt, wenn das kalendertägliche Netto über 13 € liegt.", c:true},
+    {t:"Berechnungszeitraum: die letzten 3 vollständig abgerechneten Kalendermonate vor der Schutzfrist.", c:true},
+    {t:"Zuschuss pro Tag = kalendertägliches Netto − 13 €.", c:true},
+    {t:"Einmalzahlungen werden mitberücksichtigt.", c:false},
+  ], e:"Einmalzahlungen bleiben außen vor. Zuschuss = (Netto/90) − 13 €."},
+  {id:"ms10", t:"mutterschutz", q:"Das Netto im Berechnungszeitraum beträgt insgesamt 2.850 €. Wie hoch ist der Arbeitgeberzuschuss pro Tag?", o:[
+    {t:"18,67 € (2.850 / 90 = 31,67 €; 31,67 − 13 = 18,67 €).", c:true},
+    {t:"31,67 €.", c:false},
+    {t:"13,00 €.", c:false},
+    {t:"12,67 €.", c:false},
+  ], e:"2.850 € / 90 Tage = 31,67 € kalendertäglich; abzgl. 13 € = 18,67 € Zuschuss/Tag."},
+  {id:"ms11", t:"mutterschutz", q:"Was ist der Mutterschutzlohn?", o:[
+    {t:"Lohn bei einem Beschäftigungsverbot AUSSERHALB der Schutzfristen.", c:true},
+    {t:"Höhe: durchschnittliches Arbeitsentgelt der letzten 3 abgerechneten Kalendermonate vor Eintritt der Schwangerschaft.", c:true},
+    {t:"Er wird während der Schutzfristen gezahlt.", c:false},
+  ], e:"Nicht verwechseln: Mutterschaftsgeld = während der Schutzfristen; Mutterschutzlohn = Beschäftigungsverbot außerhalb."},
+  {id:"ms12", t:"mutterschutz", q:"Wann greift ein ärztliches Beschäftigungsverbot (§ 16 MuSchG)?", o:[
+    {t:"Wenn die Gesundheit von Mutter oder Kind bei Fortdauer der Beschäftigung gefährdet ist.", c:true},
+    {t:"Nur wenn die Mutter es persönlich wünscht.", c:false},
+  ], e:"§ 16 MuSchG: ärztliches Beschäftigungsverbot bei Gefährdung von Mutter oder Kind."},
+
+  /* ---------- AUSGLEICHSVERSORGUNG ---------- */
+  {id:"av1", t:"ausgleich", q:"Was bedeutet Ausgleichsversorgung?", o:[
+    {t:"Der Staat gleicht besondere Lebenslagen, Nachteile oder Belastungen durch gesetzliche Geldleistungen aus.", c:true},
+    {t:"Die Finanzierung erfolgt überwiegend aus Steuern.", c:true},
+    {t:"Es ist eine Versicherungsleistung aus eigenen Beiträgen.", c:false},
+    {t:"Entscheidend ist, ob vorher Beiträge gezahlt wurden.", c:false},
+  ], e:"Ausgleichsleistungen sind steuerfinanziert. Entscheidend sind die gesetzlichen Voraussetzungen, nicht vorherige Beiträge."},
+  {id:"av2", t:"ausgleich", q:"Welche sind Beispiele für Ausgleichsversorgung / soziale Ausgleichsleistungen?", o:[
+    {t:"Kindergeld.", c:true},
+    {t:"Wohngeld.", c:true},
+    {t:"BAföG.", c:true},
+    {t:"Krankenversicherung.", c:false},
+  ], e:"Beispiele: Kindergeld, Elterngeld, Wohngeld, BAföG, BAB, Mutterschaftsleistungen. Die Krankenversicherung gehört zur Sozialversicherung."},
+  {id:"av3", t:"ausgleich", q:"Was wird beim Wohngeld ausgeglichen?", o:[
+    {t:"Zu hohe Wohnkosten im Verhältnis zum Einkommen.", c:true},
+    {t:"Die Kosten der Kindererziehung.", c:false},
+  ], e:"Wohngeld gleicht zu hohe Wohnkosten aus; Kindererziehungskosten gleicht das Kindergeld aus."},
+  {id:"av4", t:"ausgleich", q:"Welche Leistungen gehören NICHT zur Ausgleichsversorgung, sondern zur Sozialversicherung?", o:[
+    {t:"Krankenversicherung.", c:true},
+    {t:"Rentenversicherung.", c:true},
+    {t:"Unfallversicherung.", c:true},
+    {t:"Kindergeld.", c:false},
+  ], e:"Klausur-Falle: Sozialversicherung (Kranken-, Renten-, Unfall-, Pflege-, Arbeitslosenversicherung) beruht auf Beiträgen."},
+  {id:"av5", t:"ausgleich", q:"Worauf beruht die Sozialversicherung typischerweise – im Gegensatz zur Ausgleichsversorgung?", o:[
+    {t:"Auf Beiträgen.", c:true},
+    {t:"Auf Steuern.", c:false},
+  ], e:"Sozialversicherung = beitragsfinanziert; Ausgleichsversorgung = überwiegend steuerfinanziert."},
+  {id:"av6", t:"ausgleich", q:"Was gleicht die Berufsausbildungsbeihilfe (BAB) aus?", o:[
+    {t:"Berufsausbildung, wenn Ausbildungsvergütung und eigenes Einkommen nicht reichen.", c:true},
+    {t:"Zu hohe Wohnkosten.", c:false},
+  ], e:"BAB unterstützt die Berufsausbildung, wenn die eigenen Mittel nicht ausreichen."},
+
+  /* ---------- GRUNDSICHERUNG ERWERBSMINDERUNG ---------- */
+  {id:"gs1", t:"grundsicherung", q:"Auf welcher Rechtsgrundlage beruht die Grundsicherung wegen Erwerbsminderung?", o:[
+    {t:"4. Kapitel SGB XII (§ 41 ff.).", c:true},
+    {t:"3. Kapitel SGB XII.", c:false},
+    {t:"SGB II.", c:false},
+  ], e:"Grundsicherung im Alter und bei Erwerbsminderung = 4. Kapitel SGB XII. Das 3. Kapitel ist die Hilfe zum Lebensunterhalt."},
+  {id:"gs2", t:"grundsicherung", q:"Welche Anspruchsvoraussetzungen gelten?", o:[
+    {t:"Gewöhnlicher Aufenthalt in Deutschland.", c:true},
+    {t:"Notwendiger Lebensunterhalt nicht gesichert.", c:true},
+    {t:"Regelaltersgrenze erreicht oder dauerhaft voll erwerbsgemindert.", c:true},
+    {t:"Eine nur vorübergehende Krankheit genügt.", c:false},
+  ], e:"Vorausgesetzt sind Aufenthalt in DE, Bedürftigkeit und Alter ODER dauerhafte volle Erwerbsminderung."},
+  {id:"gs3", t:"grundsicherung", q:"Was bedeutet „dauerhaft voll erwerbsgemindert“?", o:[
+    {t:"Wegen Krankheit/Behinderung dauerhaft außerstande, mind. 3 Stunden täglich unter üblichen Bedingungen zu arbeiten.", c:true},
+    {t:"Kann noch 4 Stunden täglich arbeiten.", c:false},
+    {t:"Ist nur vorübergehend krank.", c:false},
+  ], e:"Maßgeblich ist die dauerhafte Grenze von unter 3 Stunden täglich."},
+  {id:"gs4", t:"grundsicherung", q:"Woraus setzt sich der Gesamtbedarf zusammen?", o:[
+    {t:"Regelbedarf.", c:true},
+    {t:"Angemessene Unterkunft und Heizung.", c:true},
+    {t:"Mehrbedarfe.", c:true},
+    {t:"Das einzusetzende Vermögen.", c:false},
+  ], e:"Gesamtbedarf = Regelbedarf + Unterkunft/Heizung + Mehrbedarfe (+ ggf. einmalige Bedarfe, KV/PV). Vermögen wird abgezogen, ist kein Bedarf."},
+  {id:"gs5", t:"grundsicherung", q:"Wie wird der Anspruch berechnet?", o:[
+    {t:"Anspruch = Gesamtbedarf − anrechenbares Einkommen/Vermögen.", c:true},
+    {t:"Anspruch = Regelbedarf − Einkommen.", c:false},
+  ], e:"Erst den gesamten Bedarf aufstellen, dann Einkommen/Vermögen abziehen."},
+  {id:"gs6", t:"grundsicherung", q:"Welche Einkommen werden grundsätzlich angerechnet?", o:[
+    {t:"Rente.", c:true},
+    {t:"Erwerbseinkommen.", c:true},
+    {t:"Unterhalt.", c:true},
+    {t:"Kindergeld.", c:true},
+  ], e:"Rente, Erwerbseinkommen, Unterhalt, Kindergeld usw. werden grundsätzlich angerechnet."},
+  {id:"gs7", t:"grundsicherung", q:"Eine Person ist nur vorübergehend nicht erwerbsfähig. Welche Leistung kommt in Betracht?", o:[
+    {t:"Hilfe zum Lebensunterhalt (SGB XII, 3. Kapitel).", c:true},
+    {t:"Grundsicherung wegen Erwerbsminderung.", c:false},
+  ], e:"Nur vorübergehend ⇒ Hilfe zum Lebensunterhalt. Grundsicherung braucht dauerhafte volle Erwerbsminderung."},
+  {id:"gs8", t:"grundsicherung", q:"Max ist 35, dauerhaft voll erwerbsgemindert, lebt in Deutschland und kann seinen Lebensunterhalt nicht decken. Welche Leistung?", o:[
+    {t:"Grundsicherung wegen Erwerbsminderung nach SGB XII (4. Kapitel).", c:true},
+    {t:"Bürgergeld nach SGB II.", c:false},
+  ], e:"Dauerhaft voll erwerbsgemindert ⇒ kein SGB II, sondern Grundsicherung nach SGB XII."},
+  {id:"gs9", t:"grundsicherung", q:"Im Fall steht „vorübergehend krank“. Was folgt daraus? (Klausur-Falle)", o:[
+    {t:"Das ist nicht automatisch eine dauerhafte volle Erwerbsminderung.", c:true},
+    {t:"Dann eher Hilfe zum Lebensunterhalt prüfen.", c:true},
+    {t:"Dann immer Grundsicherung wegen Erwerbsminderung.", c:false},
+  ], e:"„Vorübergehend“ reicht für die Grundsicherung nicht – dann HLU prüfen."},
+  {id:"gs10", t:"grundsicherung", q:"Was gilt für das Vermögen bei der Grundsicherung?", o:[
+    {t:"Einzusetzendes Vermögen muss grundsätzlich vorher verwendet werden.", c:true},
+    {t:"Schonvermögen bleibt geschützt.", c:true},
+    {t:"Vermögen spielt keine Rolle.", c:false},
+  ], e:"Eigenes Vermögen ist vorrangig einzusetzen, geschütztes Schonvermögen bleibt unangetastet."},
+  {id:"gs11", t:"grundsicherung", q:"Was bedeutet der Grundsatz des Nachrangs?", o:[
+    {t:"Eigene Mittel und vorrangige Leistungen sind zuerst einzusetzen.", c:true},
+    {t:"Die Grundsicherung wird immer zuerst gezahlt.", c:false},
+  ], e:"Nachrang: erst eigene Mittel und vorrangige Leistungen, dann Grundsicherung."},
+
+  /* ---------- HILFE ZUM LEBENSUNTERHALT ---------- */
+  {id:"hl1", t:"hlu", q:"Auf welcher Rechtsgrundlage beruht die Hilfe zum Lebensunterhalt?", o:[
+    {t:"3. Kapitel SGB XII (§ 27 SGB XII).", c:true},
+    {t:"4. Kapitel SGB XII.", c:false},
+    {t:"SGB II.", c:false},
+  ], e:"HLU = 3. Kapitel SGB XII. Das 4. Kapitel ist die Grundsicherung im Alter/bei Erwerbsminderung."},
+  {id:"hl2", t:"hlu", q:"Wer kann Hilfe zum Lebensunterhalt erhalten?", o:[
+    {t:"Personen, die ihren notwendigen Lebensunterhalt nicht aus Einkommen/Vermögen sichern können.", c:true},
+    {t:"Personen, die nicht erwerbsfähig, aber NICHT dauerhaft voll erwerbsgemindert sind.", c:true},
+    {t:"Erwerbsfähige Hilfebedürftige.", c:false},
+    {t:"Dauerhaft voll erwerbsgeminderte Personen.", c:false},
+  ], e:"Erwerbsfähige ⇒ SGB II; dauerhaft voll erwerbsgemindert ⇒ Grundsicherung 4. Kapitel. HLU ist das Auffangnetz dazwischen."},
+  {id:"hl3", t:"hlu", q:"Was gehört zum notwendigen Lebensunterhalt?", o:[
+    {t:"Ernährung, Kleidung, Körperpflege.", c:true},
+    {t:"Hausrat und Haushaltsenergie (ohne Heizungsanteile).", c:true},
+    {t:"Angemessene Unterkunft und Heizung.", c:true},
+    {t:"Luxusgüter.", c:false},
+  ], e:"Der notwendige Lebensunterhalt sichert das menschenwürdige Existenzminimum, keine Luxusgüter."},
+  {id:"hl4", t:"hlu", q:"In welcher Reihenfolge wird die HLU berechnet? (Klausur-Falle)", o:[
+    {t:"Erst den gesamten Bedarf aufstellen, dann Einkommen/Vermögen abziehen.", c:true},
+    {t:"Direkt das Einkommen vom Regelbedarf abziehen.", c:false},
+  ], e:"Wichtig: nicht direkt vom Regelbedarf abziehen – zuerst den Gesamtbedarf bilden."},
+  {id:"hl5", t:"hlu", q:"Woraus besteht der Gesamtbedarf bei der HLU?", o:[
+    {t:"Regelbedarf.", c:true},
+    {t:"Angemessene Unterkunft und Heizung.", c:true},
+    {t:"Mehrbedarfe und einmalige Bedarfe.", c:true},
+    {t:"Ggf. Bildung/Teilhabe sowie Kranken-/Pflegeversicherung.", c:true},
+  ], e:"Alle vier Bestandteile bilden zusammen den Gesamtbedarf."},
+  {id:"hl6", t:"hlu", q:"Regelbedarf 563 €, Miete/Heizung 520 €, Mehrbedarf 0 €, anrechenbares Einkommen 400 €. Wie hoch ist der Anspruch?", o:[
+    {t:"683 € (Gesamtbedarf 1.083 € − 400 €).", c:true},
+    {t:"1.083 €.", c:false},
+    {t:"463 €.", c:false},
+    {t:"163 €.", c:false},
+  ], e:"Gesamtbedarf = 563 + 520 = 1.083 €. Abzgl. 400 € Einkommen = 683 € Anspruch."},
+  {id:"hl7", t:"hlu", q:"Wie hoch ist der Regelbedarf für Alleinstehende (2026, in der Klausur oft vorgegeben)?", o:[
+    {t:"563 €.", c:true},
+    {t:"502 €.", c:false},
+    {t:"449 €.", c:false},
+  ], e:"Alleinstehende: 563 € (2026 wie 2024/2025 unverändert)."},
+  {id:"hl8", t:"hlu", q:"Welche Aussagen über die Hilfe zum Lebensunterhalt sind richtig?", o:[
+    {t:"Sie ist nachrangig.", c:true},
+    {t:"Sie ist das Auffangnetz der Sozialhilfe.", c:true},
+    {t:"Sie ist vorrangig vor dem SGB II.", c:false},
+  ], e:"HLU ist nachrangig – erst eigene Mittel und vorrangige Leistungen (SGB II, Grundsicherung) prüfen."},
+  {id:"hl9", t:"hlu", q:"Welche Leistungen sind vorrangig vor der HLU zu prüfen?", o:[
+    {t:"SGB-II-Leistungen (Bürgergeld).", c:true},
+    {t:"Grundsicherung im Alter / bei Erwerbsminderung.", c:true},
+    {t:"Keine, die HLU wird immer zuerst gezahlt.", c:false},
+  ], e:"Vorrangig sind SGB-II-Leistungen und die Grundsicherung nach dem 4. Kapitel SGB XII."},
+  {id:"hl10", t:"hlu", q:"Wofür kann ein Mehrbedarf entstehen?", o:[
+    {t:"Schwangerschaft.", c:true},
+    {t:"Alleinerziehung.", c:true},
+    {t:"Behinderung.", c:true},
+    {t:"Eine besonders hohe Miete allein.", c:false},
+  ], e:"Hohe Miete zählt zu Unterkunft/Heizung, nicht zum Mehrbedarf."},
+  {id:"hl11", t:"hlu", q:"Was zählt zu Bildung und Teilhabe (bei Kindern/Jugendlichen)?", o:[
+    {t:"Schulbedarf.", c:true},
+    {t:"Klassenfahrten.", c:true},
+    {t:"Lernförderung.", c:true},
+    {t:"Urlaubsreisen.", c:false},
+  ], e:"Bildung und Teilhabe umfasst z. B. Schulbedarf, Klassenfahrten, Lernförderung und Mittagessen."},
+
+  /* ---------- PARAGRAPHEN & ÜBERSICHT ---------- */
+  {id:"pa1", t:"paragraphen", q:"Was regelt § 3 MuSchG?", o:[
+    {t:"Die Schutzfristen (6 Wochen vor, 8 Wochen nach der Geburt).", c:true},
+    {t:"Das Mutterschaftsgeld.", c:false},
+    {t:"Den Mutterschutzlohn.", c:false},
+  ], e:"§ 3 MuSchG = Schutzfristen; 12 Wochen bei Früh-/Mehrlingsgeburt oder Behinderung."},
+  {id:"pa2", t:"paragraphen", q:"Was regelt § 15 MuSchG?", o:[
+    {t:"Die Mitteilung der Schwangerschaft an den Arbeitgeber.", c:true},
+    {t:"Den Mutterschutzlohn.", c:false},
+    {t:"Den Arbeitgeberzuschuss.", c:false},
+  ], e:"§ 15 MuSchG: die schwangere Frau SOLL den Arbeitgeber informieren."},
+  {id:"pa3", t:"paragraphen", q:"Was regelt § 16 MuSchG?", o:[
+    {t:"Das ärztliche Beschäftigungsverbot.", c:true},
+    {t:"Das Mutterschaftsgeld.", c:false},
+  ], e:"§ 16 MuSchG: ärztliches Beschäftigungsverbot bei Gefährdung von Mutter oder Kind."},
+  {id:"pa4", t:"paragraphen", q:"Welcher Paragraph regelt den Anspruch auf Elternzeit?", o:[
+    {t:"§ 15 BEEG.", c:true},
+    {t:"§ 1 BEEG.", c:false},
+    {t:"§ 27 SGB XII.", c:false},
+  ], e:"§ 15 BEEG = Elternzeit-Anspruch; § 16 BEEG = Anmeldung; § 1 BEEG = Elterngeld-Anspruch."},
+  {id:"pa5", t:"paragraphen", q:"Welcher Paragraph regelt den Anspruch auf Elterngeld?", o:[
+    {t:"§ 1 BEEG.", c:true},
+    {t:"§ 15 BEEG.", c:false},
+  ], e:"§ 1 BEEG: Wohnsitz DE, Haushalt, Betreuung, keine volle Erwerbstätigkeit. § 2 BEEG regelt die Höhe."},
+  {id:"pa6", t:"paragraphen", q:"Was regelt § 8 SGB II?", o:[
+    {t:"Die Erwerbsfähigkeit (mind. 3 Stunden täglich arbeiten können).", c:true},
+    {t:"Die Hilfebedürftigkeit.", c:false},
+  ], e:"§ 8 SGB II = Erwerbsfähigkeit; § 9 SGB II = Hilfebedürftigkeit; § 7 SGB II = Leistungsberechtigte."},
+  {id:"pa7", t:"paragraphen", q:"Was regelt § 27 SGB XII?", o:[
+    {t:"Die Hilfe zum Lebensunterhalt.", c:true},
+    {t:"Die Grundsicherung im Alter und bei Erwerbsminderung.", c:false},
+  ], e:"§ 27 SGB XII = Hilfe zum Lebensunterhalt; § 27a = notwendiger Lebensunterhalt."},
+  {id:"pa8", t:"paragraphen", q:"Was regelt § 41 SGB XII?", o:[
+    {t:"Die Grundsicherung im Alter und bei Erwerbsminderung.", c:true},
+    {t:"Die Hilfe zum Lebensunterhalt.", c:false},
+  ], e:"§ 41 SGB XII = Grundsicherung im Alter und bei Erwerbsminderung (dauerhaft voll erwerbsgemindert oder Alter + bedürftig)."},
+  {id:"pa9", t:"paragraphen", q:"Welche Zuordnung von Paragraph und Thema ist richtig?", o:[
+    {t:"§ 19 MuSchG / § 24i SGB V → Mutterschaftsgeld.", c:true},
+    {t:"§ 20 MuSchG → Arbeitgeberzuschuss.", c:true},
+    {t:"§ 18 MuSchG → Mutterschutzlohn.", c:true},
+    {t:"§ 4 BEEG → Elterngeld-Höhe.", c:false},
+  ], e:"§ 4 BEEG regelt den Bezugszeitraum (12 + 2 Partnermonate). Die Höhe regelt § 2 BEEG."},
+];
+
+/* =========================================================
+   STATE & STORAGE
+   ========================================================= */
+const LS = {
+  name:"svl_name",
+  marked:"svl_marked",
+  wrong:"svl_wrong",
+};
+/* Bulletproof storage: iPads block localStorage when a file is opened
+   directly (file://) or in privater Modus -> jeder Zugriff wirft einen Fehler.
+   Wir fangen das ab und nutzen dann einen Speicher im Arbeitsspeicher,
+   damit die App auf jeden Fall läuft (Fortschritt hält dann nur in dieser Sitzung). */
+const memStore = {};
+let storageOK = true;
+try {
+  const probe = "__svl_test__";
+  window.localStorage.setItem(probe, "1");
+  window.localStorage.removeItem(probe);
+} catch(e) { storageOK = false; }
+const safe = {
+  get(k){
+    if(storageOK){ try { return window.localStorage.getItem(k); } catch(e){ storageOK=false; } }
+    return (k in memStore) ? memStore[k] : null;
+  },
+  set(k,v){
+    memStore[k]=v;
+    if(storageOK){ try { window.localStorage.setItem(k,v); } catch(e){ storageOK=false; } }
+  }
+};
+const store = {
+  getName(){return safe.get(LS.name)||""},
+  setName(n){safe.set(LS.name,n)},
+  getSet(k){try{return new Set(JSON.parse(safe.get(k)||"[]"))}catch(e){return new Set()}},
+  saveSet(k,s){safe.set(k,JSON.stringify([...s]))},
+};
+let marked = store.getSet(LS.marked);
+let wrong  = store.getSet(LS.wrong);
+
+let session = null; // {mode, label, exam, list:[], idx, answers:[]}
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const byId = id => document.getElementById(id);
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  byId(id).classList.add('active');
+  try { window.scrollTo(0,0); } catch(e){}
+}
+function shuffle(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function topicByKey(k){return TOPICS.find(t=>t.key===k)}
+function qById(id){return QUESTIONS.find(q=>q.id===id)}
+let toastTimer;
+function toast(msg){
+  const t=byId('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+/* =========================================================
+   NAME
+   ========================================================= */
+function initName(){
+  const n = store.getName();
+  if(n){ goHome(); }
+  else { show('screen-name'); setTimeout(()=>byId('nameInput').focus(),200); }
+}
+byId('nameBtn').addEventListener('click',saveName);
+byId('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveName()});
+function saveName(){
+  const v = byId('nameInput').value.trim();
+  if(!v){byId('nameInput').focus();return;}
+  store.setName(v);
+  goHome();
+}
+
+/* =========================================================
+   HOME
+   ========================================================= */
+function goHome(){
+  byId('greet').textContent = `Hallo, ${store.getName()}! 👋`;
+  byId('cntAll').textContent = QUESTIONS.length;
+  byId('cntMarked').textContent = marked.size;
+  byId('cntWrong').textContent = wrong.size;
+  show('screen-home');
+}
+document.querySelectorAll('.tile').forEach(tile=>{
+  tile.addEventListener('click',()=>{
+    const mode = tile.dataset.mode;
+    if(mode==='topic'){ openTopics(); return; }
+    if(mode==='all')   startSession(QUESTIONS.map(q=>q.id),'Alle Fragen',false);
+    if(mode==='marked'){
+      if(marked.size===0){ emptyInfo('Noch keine markierten Fragen','Tippe beim Lernen auf den Stern ⭐ oben rechts, um dir eine Frage zu merken.'); return; }
+      startSession([...marked],'Markierte Fragen',false);
+    }
+    if(mode==='wrong'){
+      if(wrong.size===0){ emptyInfo('Keine falschen Fragen 🎉','Super! Du hast aktuell keine offenen Fehler. Beantworte Fragen falsch, dann landen sie hier zum gezielten Üben.'); return; }
+      startSession([...wrong],'Falsche Fragen',false);
+    }
+    if(mode==='exam') startExam();
+  });
+});
+byId('lnkName').addEventListener('click',()=>{
+  byId('nameInput').value = store.getName();
+  show('screen-name'); setTimeout(()=>byId('nameInput').select(),150);
+});
+byId('lnkReset').addEventListener('click',()=>{
+  if(confirm('Möchtest du wirklich deinen gesamten Fortschritt zurücksetzen? Markierte und falsche Fragen werden gelöscht.')){
+    marked=new Set(); wrong=new Set();
+    store.saveSet(LS.marked,marked); store.saveSet(LS.wrong,wrong);
+    toast('Fortschritt zurückgesetzt');
+    goHome();
+  }
+});
+
+/* empty info uses result screen as a simple message page */
+function emptyInfo(head, body){
+  byId('resTitle').textContent='Hinweis';
+  byId('resVerdict').innerHTML='';
+  byId('resRing').style.display='none';
+  byId('resHead').textContent='';
+  byId('reviewCard').style.display='none';
+  $('.stats-row').style.display='none';
+  byId('resSummary').innerHTML = `<div class="empty"><div class="big">📭</div><strong>${head}</strong><br>${body}</div>`;
+  byId('resActions').innerHTML='';
+  const b=document.createElement('button'); b.className='btn'; b.textContent='Zurück zum Menü';
+  b.onclick=goHome; byId('resActions').appendChild(b);
+  show('screen-result');
+}
+
+/* =========================================================
+   TOPICS
+   ========================================================= */
+function openTopics(){
+  const list = byId('topicList'); list.innerHTML='';
+  TOPICS.forEach(t=>{
+    const count = QUESTIONS.filter(q=>q.t===t.key).length;
+    const b=document.createElement('button');
+    b.className='tile';
+    b.innerHTML=`<span class="ic">${t.icon}</span>
+      <span class="tx"><span class="tt">${t.name}</span><span class="ds">${count} Fragen</span></span>
+      <span class="badge">${count}</span>`;
+    b.onclick=()=>startSession(QUESTIONS.filter(q=>q.t===t.key).map(q=>q.id), t.name, false);
+    list.appendChild(b);
+  });
+  show('screen-topics');
+}
+
+/* =========================================================
+   SESSION
+   ========================================================= */
+function buildSessionQuestions(ids){
+  // copy + shuffle options per question
+  return shuffle(ids).map(id=>{
+    const base = qById(id);
+    return { id:base.id, t:base.t, q:base.q, e:base.e, opts:shuffle(base.o) };
+  });
+}
+function startSession(ids, label, exam){
+  if(ids.length===0){ emptyInfo('Keine Fragen','Für diese Auswahl gibt es keine Fragen.'); return; }
+  session = { mode:label, exam, label, list:buildSessionQuestions(ids), idx:0, answers:[] };
+  renderQuestion();
+}
+function startExam(){
+  const ids = shuffle(QUESTIONS.map(q=>q.id)).slice(0,15);
+  session = { mode:'Prüfung', exam:true, label:'Prüfungsmodus', list:buildSessionQuestions(ids), idx:0, answers:[] };
+  renderQuestion();
+}
+
+/* =========================================================
+   QUIZ RENDER
+   ========================================================= */
+function renderQuestion(){
+  const s=session, cur=s.list[s.idx];
+  show('screen-quiz');
+  byId('quizMode').textContent = s.exam ? '📝 Prüfungsmodus' : s.label;
+  byId('quizCount').textContent = `Frage ${s.idx+1} / ${s.list.length}`;
+  byId('quizBar').style.width = ((s.idx)/s.list.length*100)+'%';
+
+  const tp = topicByKey(cur.t);
+  byId('qTopic').textContent = tp ? `${tp.icon} ${tp.name}` : '';
+  byId('qText').textContent = cur.q;
+
+  // star state
+  setStar(marked.has(cur.id));
+
+  // options
+  const wrap = byId('qOpts'); wrap.innerHTML='';
+  cur.opts.forEach((op,i)=>{
+    const el=document.createElement('button');
+    el.className='opt'; el.type='button'; el.dataset.i=i;
+    el.innerHTML=`<span class="box"></span><span class="lbl">${op.t}</span>`;
+    el.onclick=()=>toggleOpt(el);
+    wrap.appendChild(el);
+  });
+
+  byId('qExplain').innerHTML='';
+  renderActions(false);
+}
+function toggleOpt(el){
+  if(el.classList.contains('locked')) return;
+  el.classList.toggle('sel');
+  el.querySelector('.box').textContent = el.classList.contains('sel') ? '✓' : '';
+}
+function setStar(on){
+  const ic=byId('starIcon');
+  ic.textContent = on ? '★' : '☆';
+  ic.classList.toggle('on',on);
+}
+byId('starBtn').addEventListener('click',()=>{
+  const cur=session.list[session.idx];
+  if(marked.has(cur.id)){ marked.delete(cur.id); toast('Markierung entfernt'); }
+  else{ marked.add(cur.id); toast('Frage markiert ⭐'); }
+  store.saveSet(LS.marked,marked);
+  setStar(marked.has(cur.id));
+});
+byId('quizBack').addEventListener('click',()=>{
+  if(confirm('Diese Lerneinheit beenden und zum Menü zurückkehren?')) goHome();
+});
+
+function renderActions(answered){
+  const box=byId('qActions'); box.innerHTML='';
+  const s=session;
+  if(!answered){
+    const check=document.createElement('button');
+    check.className='btn';
+    check.textContent = s.exam ? 'Antwort speichern →' : 'Antwort prüfen';
+    check.onclick=submitAnswer;
+    box.appendChild(check);
+  }else{
+    const next=document.createElement('button');
+    next.className='btn green';
+    const last = s.idx===s.list.length-1;
+    next.textContent = last ? 'Auswertung anzeigen ✓' : 'Nächste Frage →';
+    next.onclick=()=> last ? finishSession() : (s.idx++, renderQuestion());
+    box.appendChild(next);
+  }
+}
+
+function getSelected(){
+  return [...document.querySelectorAll('#qOpts .opt')].map((el,i)=>el.classList.contains('sel'));
+}
+function submitAnswer(){
+  const s=session, cur=s.list[s.idx];
+  const sel = getSelected();
+  if(!sel.some(Boolean)){ toast('Bitte mindestens eine Antwort auswählen'); return; }
+
+  // correctness: selected set == correct set
+  let correct=true;
+  cur.opts.forEach((op,i)=>{ if(op.c!==sel[i]) correct=false; });
+
+  // record
+  s.answers.push({id:cur.id, correct, sel});
+
+  // update wrong set (immediate learning effect, also for exam)
+  if(correct){ if(wrong.has(cur.id)){ wrong.delete(cur.id); store.saveSet(LS.wrong,wrong);} }
+  else { wrong.add(cur.id); store.saveSet(LS.wrong,wrong); }
+
+  // lock + show states (in exam mode: do not reveal correctness yet)
+  const els=[...document.querySelectorAll('#qOpts .opt')];
+  els.forEach((el,i)=>{
+    el.classList.add('locked');
+    if(s.exam) return; // no reveal during exam
+    const op=cur.opts[i], box=el.querySelector('.box');
+    el.classList.remove('sel');
+    if(op.c && sel[i]){ el.classList.add('correct'); box.textContent='✓'; addTag(el,'Richtig'); }
+    else if(op.c && !sel[i]){ el.classList.add('missed'); box.textContent='✓'; addTag(el,'fehlt'); }
+    else if(!op.c && sel[i]){ el.classList.add('wrong'); box.textContent='✕'; addTag(el,'Falsch'); }
+    else { box.textContent=''; }
+  });
+
+  if(!s.exam){
+    const ex=byId('qExplain');
+    ex.className='explain '+(correct?'ok':'no');
+    ex.innerHTML=`<b>${correct?'✅ Richtig!':'❌ Leider falsch.'}</b>${cur.e||''}`;
+  }
+  byId('quizBar').style.width = ((s.idx+1)/s.list.length*100)+'%';
+  renderActions(true);
+}
+function addTag(el,txt){
+  const t=document.createElement('span'); t.className='tag'; t.textContent=txt;
+  el.querySelector('.lbl').appendChild(t);
+}
+
+/* =========================================================
+   RESULTS
+   ========================================================= */
+function finishSession(){
+  const s=session;
+  const total=s.answers.length;
+  const right=s.answers.filter(a=>a.correct).length;
+  const wrongN=total-right;
+  const pct=Math.round(right/total*100);
+  const name=store.getName();
+
+  byId('resRing').style.display='flex';
+  $('.stats-row').style.display='flex';
+  byId('resTitle').textContent = s.exam ? 'Prüfungsergebnis' : 'Auswertung';
+  byId('resVerdict').innerHTML='';
+
+  const ring=byId('resRing');
+  byId('resPct').textContent=pct+'%';
+  byId('resRight').textContent=right;
+  byId('resWrong').textContent=wrongN;
+  byId('resTotal').textContent=total;
+
+  let color;
+  if(s.exam){
+    const passed = right>=13;
+    color = passed ? 'var(--green)' : 'var(--red)';
+    byId('resHead').textContent = passed ? '🎉 Bestanden!' : 'Nicht bestanden';
+    byId('resHead').className='verdict '+(passed?'pass':'fail');
+    byId('resSummary').innerHTML = passed
+      ? `Sehr gut, ${name}! Du hast <b>${right} von 15</b> Fragen richtig (zum Bestehen brauchst du 13).`
+      : `Schade, ${name}. Du hast <b>${right} von 15</b> richtig – zum Bestehen brauchst du <b>mindestens 13</b>. Übe die falschen Fragen und versuch es erneut!`;
+  }else{
+    color = pct>=80 ? 'var(--green)' : pct>=50 ? 'var(--amber)' : 'var(--red)';
+    byId('resHead').className='verdict';
+    byId('resHead').textContent = pct>=80 ? `Stark, ${name}! 🎉` : pct>=50 ? `Gut gemacht, ${name}!` : `Dranbleiben, ${name}!`;
+    byId('resSummary').innerHTML = `Du hast <b>${right} von ${total}</b> Fragen richtig beantwortet.`;
+  }
+  ring.style.background = `conic-gradient(${color} ${pct*3.6}deg, #e2e8f0 0deg)`;
+  ring.querySelector('.pct').style.color=color;
+  // inner hole
+  ring.style.boxShadow='inset 0 0 0 14px #fff';
+
+  // actions
+  const box=byId('resActions'); box.innerHTML='';
+  const again=document.createElement('button'); again.className='btn';
+  again.textContent = s.exam ? '📝 Neue Prüfung starten' : '🔁 Diese Auswahl wiederholen';
+  again.onclick=()=> s.exam ? startExam() : startSession(s.list.map(q=>q.id), s.label, false);
+  box.appendChild(again);
+
+  const sessionWrong = s.answers.filter(a=>!a.correct).map(a=>a.id);
+  if(sessionWrong.length){
+    const wb=document.createElement('button'); wb.className='btn ghost';
+    wb.textContent=`❌ ${sessionWrong.length} falsche Frage${sessionWrong.length>1?'n':''} üben`;
+    wb.onclick=()=>startSession(sessionWrong,'Falsche Fragen',false);
+    box.appendChild(wb);
+  }
+  const home=document.createElement('button'); home.className='btn ghost';
+  home.textContent='🏠 Zurück zum Menü'; home.onclick=goHome; box.appendChild(home);
+
+  buildReview();
+  show('screen-result');
+}
+
+function buildReview(){
+  const s=session;
+  const card=byId('reviewCard'), list=byId('reviewList');
+  list.innerHTML='';
+  s.answers.forEach((ans,n)=>{
+    const cur=s.list.find(q=>q.id===ans.id);
+    const div=document.createElement('div'); div.className='review-q';
+    let html=`<div class="rmark">${ans.correct?'✅ Richtig':'❌ Falsch'} · Frage ${n+1}</div>`;
+    html+=`<div class="rq">${cur.q}</div>`;
+    cur.opts.forEach((op,i)=>{
+      const chosen=ans.sel[i];
+      let cls='n', mark='';
+      if(op.c){ cls='c'; mark=chosen?' ✓ (richtig gewählt)':' ✓ (richtige Antwort)'; }
+      else if(chosen){ cls='w'; mark=' ✕ (falsch gewählt)'; }
+      if(op.c || chosen){
+        html+=`<div class="ri ${cls}">${op.t}<b style="font-weight:700">${mark}</b></div>`;
+      }
+    });
+    if(cur.e) html+=`<div class="ri n" style="margin-top:4px">💡 ${cur.e}</div>`;
+    div.innerHTML=html;
+    list.appendChild(div);
+  });
+  card.style.display='block';
+}
+
+/* generic "back to home" buttons */
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',goHome));
+
+/* =========================================================
+   BOOT
+   ========================================================= */
+initName();
+</script>
+</body>
+</html>
